@@ -38,7 +38,7 @@ def login():
     name = username.get().strip()
     secret = password.get()
     if name == "" or secret == "":
-        login_message.configure(text="Enter both your username and password.")
+        login_message.configure(text="Please enter your username and password.")
         return
 
     if name == "admin" and secret == "admin123":
