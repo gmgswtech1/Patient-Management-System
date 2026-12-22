@@ -1,7 +1,7 @@
 # Patient Management System
-Classroom project. Use fictional records only. Demo credentials are visible in the code. Local patients.json is unencrypted and ignored by Git.
-
-Run from this folder in a terminal with Python installed.
+Classroom project. Use fictional records only. Demo credentials are visible in the code. Local patients.json is unencrypted and ignored by Git(Which means we don't see patients.json in our github!).
+# Below text guide you how to install what requirement and check the system plus how the files works with each other.
+Run from this folder in a terminal(may be git bash, powershell or vs code terminal) with Python installed.
 
     python -m pip install -r requirements.txt
     python patient_manager.py
@@ -18,7 +18,16 @@ Until all four feature files arrive, the launcher prints the missing filenames. 
 
 The lead owns startup, shared window, counter labels and JSON. Registration owns the form and validation for both add and update. Search owns the table, filters and counter calculations. Edit/delete owns selection, update and deletion controls. Login owns access and logout. Each file imports shared as ui to use the same data and widgets.
 
-## Team test
-Try a wrong password and use the visibility checkbox. Sign in. Register fictional 001 Demo One (admitted) and 002 Demo Two (discharged). Check that blank fields, age zero, text age and duplicate IDs are rejected. Search TWO, 001 and xyz. The counters must remain 2, 1, 1. Show all. Change 001 to discharged. Restart and check that both records are discharged. Ctrl-click both, cancel deletion and verify both remain. Confirm deletion and try removing a single record too. Log out and try three wrong passwords. The program should exit.
+## Team testing by our teacher validation requirememt plus our testing.
 
-Each member should review, improve and test their own file, explain their changes in the pull request and present their part.
+- Check that patients cannot be registered with empty fields.
+- Check that duplicate patient IDs are not allowed.
+- Check that a success message appears after registration.
+- Check that only positive whole numbers are accepted for age.
+- Check that patients can be searched by name or ID.
+- Check that a message appears when no patient is found.
+- Check that patient information can be updated.
+- Check that confirmation is requested before deleting single or multiple records.
+- Check that patient records are saved after closing the application.
+- Check that the dashboard displays the correct patient counts.
+- Check that the login and logout functions work correctly.
