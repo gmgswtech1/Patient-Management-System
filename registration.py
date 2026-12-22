@@ -14,7 +14,10 @@ def clear_form():
             ui.inputs[field].delete(0, "end")
     for selected_id in ui.table.selection():
         ui.table.selection_remove(selected_id)
+    ui.editing_id = ""
     ui.form_title.configure(text="New patient")
+    ui.save_button.configure(text="Add patient")
+    ui.reset_button.configure(text="Clear", command=clear_form)
     ui.feedback.configure(text="")
 
 
@@ -65,37 +68,41 @@ def save_form(old_id):
         ui.commit_changes(updated, "Patient updated successfully.")
 
 
-def add_patient():
-    save_form("")
+# An empty ID means this is a new record. Editing keeps the original ID.
+ui.editing_id = ""
 
-# The dictionary connects each field name to its input widget.
-ui.form = ctk.CTkScrollableFrame(ui.window, width=290, fg_color="white")
-ui.form.grid(row=2, column=0, sticky="nsew", padx=(18, 12), pady=(0, 16))
+
+def submit_form():
+    save_form(ui.editing_id)
+
+
+ui.form_page = ctk.CTkFrame(ui.window, fg_color="transparent")
+ui.form_page.grid_columnconfigure(0, weight=1)
+ui.form_page.grid_rowconfigure(0, weight=1)
+ui.form = ctk.CTkScrollableFrame(ui.form_page, width=540, fg_color="white", corner_radius=14)
+ui.form.grid(row=0, column=0, sticky="ns")
 ui.form.grid_columnconfigure(1, weight=1)
 ui.form_title = ctk.CTkLabel(ui.form, text="New patient", font=ui.heading, text_color=ui.navy)
-ui.form_title.grid(row=0, column=0, columnspan=2, sticky="w", padx=10, pady=14)
+ui.form_title.grid(row=0, column=0, columnspan=2, sticky="w", padx=16, pady=14)
 ui.inputs = {}
 row = 1
 for field in ui.fields:
-    ctk.CTkLabel(ui.form, text=field).grid(row=row, column=0, sticky="w", padx=8)
+    ctk.CTkLabel(ui.form, text=field).grid(row=row, column=0, sticky="w", padx=16)
     if field == "Gender":
         widget = ctk.CTkComboBox(ui.form, values=ui.genders, state="readonly")
     elif field == "Status":
         widget = ctk.CTkComboBox(ui.form, values=ui.statuses, state="readonly")
     else:
         widget = ctk.CTkEntry(ui.form)
-    widget.grid(row=row, column=1, sticky="ew", padx=8, pady=6)
+    widget.grid(row=row, column=1, sticky="ew", padx=16, pady=7)
     ui.inputs[field] = widget
     row += 1
 
-ctk.CTkButton(ui.form, text="Add patient", command=add_patient, fg_color=ui.teal,
-              hover_color="#055E55").grid(row=8, column=0, columnspan=2, sticky="ew", padx=8, pady=10)
-ctk.CTkButton(ui.form, text="Clear", width=90, command=clear_form,
-              fg_color="#53677B").grid(row=9, column=0, sticky="ew", padx=8)
+ui.reset_button = ctk.CTkButton(ui.form, text="Clear", command=clear_form, width=105,
+                                height=36, fg_color="#526978")
+ui.reset_button.grid(row=8, column=0, sticky="ew", padx=16, pady=16)
+ui.save_button = ctk.CTkButton(ui.form, text="Add patient", command=submit_form, height=36,
+                               fg_color=ui.teal, hover_color="#055E55")
+ui.save_button.grid(row=8, column=1, sticky="ew", padx=16, pady=16)
 
-
-# Make this function available to the other files.
 ui.clear_form = clear_form
-
-# Make this function available to the other files.
-ui.save_form = save_form
