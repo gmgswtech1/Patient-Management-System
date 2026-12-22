@@ -4,16 +4,14 @@ from tkinter import messagebox
 import shared as ui
 
 
-def select_patient(event):
+def edit_patient():
     selected = ui.table.selection()
-    if len(selected) > 1:
-        ui.form_title.configure(text="Multiple selected")
-        ui.feedback.configure(text="Select one row to edit, or delete the selected rows.")
-        return
-    if len(selected) == 0:
-        ui.form_title.configure(text="New patient")
+    if len(selected) != 1:
+        messagebox.showwarning("Edit", "Select exactly one patient to edit.")
         return
 
+    # A single click only selects a row, so Ctrl-click can select several.
+    ui.editing_id = selected[0]
     for patient in ui.patients:
         if patient["ID"] == selected[0]:
             for field in ui.fields:
@@ -23,15 +21,15 @@ def select_patient(event):
                     ui.inputs[field].delete(0, "end")
                     ui.inputs[field].insert(0, str(patient[field]))
             ui.form_title.configure(text="Edit patient")
-            ui.feedback.configure(text="Change the details or status, then click Update.")
+            ui.save_button.configure(text="Save changes")
+            ui.reset_button.configure(text="Cancel", command=ui.open_records)
+            ui.show_page(ui.form_page, "Edit patient", ui.records_button)
             return
 
-def update_patient():
-    selected = ui.table.selection()
-    if len(selected) != 1:
-        messagebox.showwarning("Update", "Select exactly one patient to edit.")
-        return
-    ui.save_form(selected[0])
+
+def edit_row(event):
+    if ui.table.identify_row(event.y):
+        edit_patient()
 
 
 def delete_patients():
@@ -49,9 +47,9 @@ def delete_patients():
                 remaining.append(patient)
         ui.commit_changes(remaining, "Records deleted successfully.")
 
-ctk.CTkButton(ui.form, text="Update", command=update_patient).grid(row=9, column=1, sticky="ew", padx=8)
-
+ctk.CTkButton(ui.panel, text="Edit", command=edit_patient, width=80,
+              fg_color=ui.teal).grid(row=0, column=1)
 ctk.CTkButton(ui.panel, text="Delete selected", command=delete_patients, width=120,
               fg_color="#B43749", hover_color="#912436").grid(row=0, column=2, padx=12)
 
-ui.table.bind("<<TreeviewSelect>>", select_patient)
+ui.table.bind("<Double-1>", edit_row)
