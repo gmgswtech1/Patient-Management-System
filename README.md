@@ -1,6 +1,17 @@
-# Patient Management System
-Classroom project. Use fictional records only. Demo credentials are visible in the code. Local patients.json is unencrypted and ignored by Git(Which means we don't see patients.json in our github!).
-# Below text guide you how to install what requirement and check the system plus how the files works with each other.
+# CareDesk(System)-Patient Management System
+
+CareDesk is a Python desktop application for a five-student GUI assignment. An administrator can register patients, search records and update admission status. The dashboard shows total, admitted and discharged patients, plus the five most recent registrations.
+
+## Group members and their ID
+| NO | Name  | ID NO |
+|---|---|---|
+| 1 | Firaol Tola | NSR\0708\18 |
+| 2 | Frezer Dinkalem | NSR\0724\18 |
+| 3 | Miliyon Kebebe  | NSR\1167\18 |
+| 4 | Anteneh Yeshalem | NSR\0208\18 |
+| 5 | Guyo Malicha | NSR\0766\18 |
+
+## Below text guide you how to install what requirement and check the system plus how the files works with each other.
 Run from this folder in a terminal(may be git bash, powershell or vs code terminal) with Python installed.
 
     python -m pip install -r requirements.txt
@@ -8,15 +19,29 @@ Run from this folder in a terminal(may be git bash, powershell or vs code termin
 
 Until all four feature files arrive, the launcher prints the missing filenames. Once complete, it imports the modules in dependency order and shows the login screen. Use admin and admin123.
 
-| Owner | Branch | Files in this folder |
-|---|---|---|
-| 5 - Lead | main | patient_manager.py, shared.py, README.md, requirements.txt, .gitignore |
-| 1 | feature/login | login.py |
-| 2 | feature/registration | registration.py |
-| 3 | feature/search | search.py |
-| 4 | feature/update-delete | edit_delete.py |
+CustomTkinter provides the main interface. Frames group the widgets, and Grid positions them. Tkinter provides the Treeview table, confirmation dialogs and PhotoImage for the clinic picture. Pillow is not required.
 
-The lead owns startup, shared window, counter labels and JSON. Registration owns the form and validation for both add and update. Search owns the table, filters and counter calculations. Edit/delete owns selection, update and deletion controls. Login owns access and logout. Each file imports shared as ui to use the same data and widgets.
+Each patient is a dictionary in a shared list. The ID stays a string so leading zeros are preserved. The program saves changes to `patients.json` in the current working folder and loads the records after login. A first run without this file starts with an empty list. Git ignores the local data file.
+
+## Using CareDesk
+
+- **Dashboard** shows counts for all patients. Double-click a recent registration to find it in the records table.
+- **Register patient** opens a blank form. Complete all seven fields and click **Add patient**.
+- **Patient records** lets you search by part of a name or ID. Use **Show all** to reset the search.
+- **Edit** opens the selected record. Choose **Save changes** or **Cancel**.
+- **Delete selected** asks for confirmation. Hold Ctrl while clicking to select multiple records.
+- **Log out** returns to the sign-in screen.
+
+
+## Team responsibilities
+
+| Member | Main files | Responsibility |
+| --- | --- | --- |
+| 1 | `login.py` | Login, password visibility, attempt limit and logout |
+| 2 | `registration.py` | Form, input validation and saving new or edited records |
+| 3 | `search.py` | Search, table, summary calculations and recent registrations |
+| 4 | `edit_delete.py` | Record selection, editing and confirmed deletion |
+| 5 – Group leader | `patient_manager.py`, `shared.py` | Startup, navigation, shared data, JSON storage and integration |
 
 ## Team testing by our teacher validation requirememt plus our testing.
 
