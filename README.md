@@ -1,4 +1,4 @@
-# CareDesk(System)-Patient Management System
+# CareDesk(App Name)-Patient Management System
 
 CareDesk is a Python desktop application for a five-student GUI assignment. An administrator can register patients, search records and update admission status. The dashboard shows total, admitted and discharged patients, plus the five most recent registrations.
 
